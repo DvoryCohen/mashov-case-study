@@ -1,0 +1,475 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>משוב, מחדש</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Fredoka:wght@500;600;700&family=Paytone+One&display=swap">
+<style>
+/* Layout: the Figma case study rebuilt as one RTL scroll — 1200px content column, sections stacked on the app's light gray */
+:root{
+  --navy:#232C51; --navy-900:#061243; --sage:#C3D8C5; --sage-300:#B1CAB3; --sage-400:#96BA99;
+  --lime:#CFE7A8; --gray-50:#F4F4F4; --gray-100:#E6E6E6; --gray-200:#D9D9D9; --gray-300:#C9C9C9; --gray-700:#333333; --white:#FFFFFF; --red:#B24141;
+  --bg:var(--gray-50); --card:rgba(255,255,255,.4); --ink:var(--navy); --muted:var(--navy); --body2:#333333; --line:#DFDFDF;
+  --f-display:"Fredoka","Assistant",system-ui,sans-serif; --f-body:"Assistant",system-ui,sans-serif; --f-app:"Paytone One","Fredoka",system-ui,sans-serif;
+  --w:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:calc(var(--w) + 32px);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(72px,10vw,140px)}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:34px;padding:0 12px;border-radius:999px;background:var(--lime);font-family:var(--f-display);font-weight:600;font-size:18px}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:clamp(40px,6vw,72px)}
+.head h2{font-size:clamp(40px,6vw,64px);font-weight:700}
+.lead{font-size:clamp(19px,2vw,24px);max-width:62ch}
+.card{background:var(--card);border-radius:32px;padding:clamp(24px,3.4vw,40px)}
+.card h3{font-size:28px;font-weight:600;margin-bottom:28px}
+.ds .card{border-radius:32px}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--sage);font-weight:600;font-size:15px;line-height:1.3}
+.pill.navy{background:var(--navy);color:var(--white)}
+.num{font-family:var(--f-display);font-weight:700;color:var(--muted)}
+.grid-bg{--gl:rgba(150,186,153,.23);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:20px 20px;background-position:10px 10px}
+
+/* hero */
+.hero{position:relative;overflow-x:clip;overflow-y:visible;padding-block:40px 64px}
+.hero .grid-bg{position:absolute;top:0;bottom:0;left:0;width:440px;opacity:.6;-webkit-mask-image:radial-gradient(120% 90% at 0 30%,#000 25%,rgba(0,0,0,.5) 50%,transparent 78%);mask-image:radial-gradient(120% 90% at 0 30%,#000 25%,rgba(0,0,0,.5) 50%,transparent 78%)}
+.hero .glow{position:absolute;width:560px;max-width:90vw;aspect-ratio:1;border-radius:50%;left:-10px;top:130px;background:var(--sage);opacity:.52;filter:blur(140px)}
+.hero .wrap{position:relative}
+.hero .bar{position:relative;display:flex;justify-content:space-between;font-size:14px}
+.hero .inner{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;margin-top:40px}
+.hero .intro{display:flex;flex-direction:column;gap:20px}
+.hero .logo{width:80px;height:80px}
+.hero .eyebrow{font-size:20px;font-weight:600}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(64px,9vw,112px);line-height:.95}
+.hero h1 .a{color:var(--lime);-webkit-text-stroke:0}
+.hero .desc{font-size:clamp(19px,2.2vw,26px);max-width:30ch}
+.hero .visual{justify-self:center;max-width:560px;width:100%}
+
+/* about */
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;font-size:clamp(18px,1.8vw,22px)}
+.about .note{font-size:20px;font-weight:800;color:var(--navy);margin-top:16px}
+.goal{margin-top:56px;max-width:687px;padding:32px 40px}
+.goal .pill{background:var(--lime)}
+.about .tag{background:var(--sage)}
+.goal p{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:64px}
+.meta div{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.meta b{font-weight:600}
+.meta span{font-weight:700;font-size:15.5px}
+
+/* problem */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bento .big{grid-column:1/-1}
+.bento .n{font-family:var(--f-display);font-weight:700;font-size:56px;color:var(--sage);line-height:1}
+.bento .card{border-radius:40px}
+.bento h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin:12px 0 10px}
+.bento .big h3{font-size:clamp(28px,3.4vw,36px)}
+.bento p{font-size:18px}
+.bento .big p{font-size:21px;max-width:700px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.chain span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--white);font-weight:700;font-size:15px}
+.chain i{width:18px;height:2px;background:var(--gray-300)}
+.peek{position:relative;overflow:hidden;padding-bottom:0}
+.peek .shot{margin:24px auto calc(-1 * clamp(24px,3.4vw,40px));width:200px;height:240px;overflow:hidden;}
+
+/* research */
+.methods{display:flex;flex-wrap:wrap;gap:40px;margin:-48px 0 72px;font-size:20px}
+.sub{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:26px;margin-bottom:24px;background:var(--sage);border-radius:28px;padding:2px 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:72px}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.stat svg{width:180px;height:180px}
+.stat .v{font-family:var(--f-display);font-weight:700;font-size:38px}
+.stat p{font-size:19px;font-weight:600;max-width:26ch}
+.stats .card,.quotes .card{background:transparent}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+.quote{position:relative;padding-top:64px;border-radius:36px;overflow:hidden}
+.quotes .card.quote{background-image:linear-gradient(rgba(150,186,153,.23) 1px,transparent 1px),linear-gradient(90deg,rgba(150,186,153,.23) 1px,transparent 1px);background-size:20px 20px;background-position:10px 10px}
+.quote::before{content:"”";position:absolute;top:8px;inset-inline-start:32px;font-family:var(--f-display);font-weight:700;font-size:72px;line-height:1;color:var(--navy)}
+.quote p{font-size:21px;font-weight:600}
+.conclusion{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,44px);text-align:start}
+.conclusion mark{background:var(--lime);color:inherit;padding:0 .3em;border-radius:98px}
+
+/* persona */
+.profile{display:grid;grid-template-columns:320px 300px 1fr;gap:56px;align-items:center;border-radius:44px}
+.profile .info h3{font-size:56px;font-weight:700}
+.profile .tags{display:flex;gap:8px;margin:12px 0 20px}
+.profile .qwrap{position:relative;padding-top:56px}
+.profile .mark{position:absolute;top:-10px;inset-inline-start:0;font-family:var(--f-display);font-weight:700;font-size:96px;line-height:1}
+.blocks .card{border-radius:36px}
+.profile .photo{border-radius:32px;overflow:hidden;aspect-ratio:320/420;max-width:100%}
+.profile .photo img{width:100%;height:100%;object-fit:cover}
+.profile .name{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.profile .name h3{font-size:56px}
+.profile .q{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.3}
+.profile .bio{font-size:19px;max-width:56ch}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.blocks h4{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:18px;margin:0 0 20px;background:var(--lime);border-radius:999px;padding:4px 14px}
+.blocks ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.blocks li{position:relative;padding-inline-start:22px;font-size:18px}
+.blocks li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+
+/* journey */
+.task{font-size:24px;font-weight:400;margin-top:-48px;margin-bottom:56px}
+.journey img{margin-bottom:24px;width:100%}
+.big-line{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,44px);text-align:start;margin-top:40px}
+
+/* method */
+.agent{margin-block:48px}
+.layers{position:relative;width:100%;margin-inline:auto}
+.layers img,.layers .grp{position:absolute;max-width:none;height:auto;display:block}
+.layers .grp img{position:absolute}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+.fl{animation:float 6s ease-in-out infinite;will-change:transform}
+@keyframes floatHero{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-14px,0) rotate(.8deg)}}
+.hero .fl{animation-name:floatHero}
+.f1{animation-duration:6.2s;animation-delay:-1s}
+.f2{animation-duration:5.4s;animation-delay:-3.2s}
+.f3{animation-duration:7s;animation-delay:-2.1s}
+.f4{animation-duration:6.6s;animation-delay:-4.4s}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+
+.agent img{margin-inline:auto}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-block:24px 96px}
+.proof .shot{}
+.proof p{font-size:22px;margin-top:16px}
+.proof .pill{background:var(--lime)}
+
+/* wireframes */
+.hscroll{display:flex;gap:24px;overflow-x:auto;padding:8px 0 28px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--navy) var(--line)}
+.hscroll::-webkit-scrollbar{height:6px}
+.hscroll::-webkit-scrollbar-track{background:var(--line);border-radius:3px}
+.hscroll::-webkit-scrollbar-thumb{background:var(--navy);border-radius:3px}
+.hscroll img{flex:0 0 auto;width:354px;margin-inline:-36px;scroll-snap-align:start}
+.hscroll{gap:24px;padding-inline:36px}
+.hscroll .wf{position:relative;flex:0 0 auto;width:354px;margin-inline:-36px;scroll-snap-align:start;outline:none}
+.hscroll .wf img{width:100%;margin:0}
+.hscroll .wf .fwrap{position:absolute;left:10.17%;top:2.918%;width:79.66%;height:89.44%;border-radius:36px;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.hscroll .wf .fmask{position:absolute;inset:0;overflow:hidden;border-radius:0 0 36px 36px;transform:translate3d(0,-101%,0);transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.hscroll .wf .fmask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,101%,0);transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.hscroll .wf.open .fmask,.hscroll .wf.open .fmask img,.hscroll .wf:hover .fmask,.hscroll .wf:hover .fmask img,.hscroll .wf:focus-visible .fmask,.hscroll .wf:focus-visible .fmask img{transform:translate3d(0,0,0)}
+
+.wf-hint{display:inline-flex;align-items:center;gap:8px;margin:-8px 0 24px;padding:8px 16px;border-radius:98px;background:var(--lime);color:var(--navy);font-size:15px;font-weight:600}
+.wf-hint .t-touch{display:none}
+@media (hover:none){.wf-hint .t-hover{display:none}.wf-hint .t-touch{display:inline}}
+@keyframes hello{0%,46%,100%{transform:rotate(0)}6%{transform:rotate(-7deg)}14%{transform:rotate(6deg)}22%{transform:rotate(-5deg)}30%{transform:rotate(4deg)}38%{transform:rotate(-2deg)}}
+.next img.wave{transform-origin:50% 92%;animation:hello 4.5s ease-in-out 1s infinite}
+@media (prefers-reduced-motion:reduce){.next img.wave{animation:none}.hscroll .wf .fmask,.hscroll .wf .fmask img{transition:none}}
+
+.bar-ind{width:120px;height:4px;border-radius:2px;background:var(--line);margin:32px auto 0;position:relative;overflow:hidden}
+.bar-ind i{position:absolute;top:0;right:0;height:4px;width:44px;border-radius:2px;background:var(--navy);transition:right .1s linear}
+.scroll-wrap{margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding-inline:max(16px, env(safe-area-inset-left,0px))}
+
+/* design system */
+.ds{display:flex;flex-direction:column;gap:32px}
+.subjects{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.subjects img{width:auto;max-width:106px;height:auto;max-height:110px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.pal{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.pal .main{height:174px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.pal .main b{font-family:var(--f-display);font-size:24px;font-weight:600;display:block}
+.pal .main small{opacity:.8;font-size:14px}
+.pal .main code{font:600 14px var(--f-body)}
+.pal .row{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:13px}
+.dark{color:var(--white)}
+.typo{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.typo .t{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:6px}
+.typo .t small{color:var(--muted);font-size:13px;white-space:nowrap}
+.icons{display:grid;grid-template-columns:repeat(10,1fr);gap:20px}
+.icons span{aspect-ratio:78/64;display:grid;place-items:center}
+.icons img{width:32px;height:32px}
+.logo-card{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.logo-card .mock{}
+.logo-show{display:flex;flex-direction:column;align-items:center;gap:28px}
+.logo-show img{width:220px;filter:drop-shadow(0 24px 40px rgba(35,44,81,.22))}
+.logo-show .word{font-family:var(--f-app);font-size:56px;line-height:1}
+
+/* solution */
+.sol{display:grid;grid-template-columns:380px 1fr;gap:52px;align-items:center;padding-block:60px;border-bottom:1px solid var(--line)}
+.sol:last-child{border-bottom:0}
+.screens .swap{position:relative;flex:0 1 328px;min-width:0;margin-inline:-44px}
+.screens .swap img{width:100%;margin:0;display:block}
+.screens .swap .b{position:absolute;inset:0;opacity:0}
+@keyframes sip{0%,48%{opacity:0}62.7%,86.7%{opacity:1}100%{opacity:0}}
+@keyframes blink{0%,53.3%{opacity:0}60.7%,94%{opacity:1}100%{opacity:0}}
+.swap.sip .b{animation:sip 3.75s ease-in-out infinite}
+.swap.blink .b{animation:blink 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.swap .b{animation:none}}
+
+.sol:nth-child(even){grid-template-columns:1fr 380px}
+.sol:nth-child(even) .txt{order:2}
+.sol .txt{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sol h3{font-size:clamp(32px,3.6vw,40px)}
+.sol p{color:var(--body2);font-size:19px}
+.sol .num{color:var(--navy);font-size:20px}
+.screens{display:flex;justify-content:center;gap:24px}
+.screens img{width:328px;min-width:0;flex:0 1 328px;margin-inline:-44px}
+
+/* closing */
+.closing h2{font-size:clamp(40px,5.4vw,60px);font-weight:600;max-width:16ch}
+.closing .sub{background:none;padding:0;font-size:28px;border-radius:0}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.learn div{border-top:1px solid var(--line);padding-top:24px}
+.learn b{display:block;font-size:22px;margin:8px 0 10px}
+.learn p{font-size:17px}
+.learn .num{color:var(--sage-400);font-size:20px}
+.next{margin-top:96px;background:var(--sage);border-radius:40px;padding:48px;padding-inline-end:600px;min-height:288px;position:relative}
+.next h3{font-size:28px}
+.next p{font-size:19px;max-width:44ch;margin:10px 0 28px}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--navy);color:var(--white);font-weight:700;font-size:20px;padding:18px 32px;border-radius:999px;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.cta.ghost svg{width:22px;height:22px;flex:0 0 auto}
+.cta{transition:transform .2s cubic-bezier(0,0,.2,1)}
+.cta:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}.cta:hover{transform:none}}
+.next img{position:absolute;left:180px;top:-32px;width:360px}
+.thanks{font-family:var(--f-display);font-weight:600;font-size:26px;text-align:start;margin-top:40px}
+
+@media (max-width:0px){
+  .hero .inner,.about .cols,.profile,.proof,.logo-card,.typo,.sol,.sol:nth-child(even),.next{grid-template-columns:1fr}
+  .sol:nth-child(even) .txt{order:0}
+  .bento,.stats,.quotes,.blocks,.learn{grid-template-columns:1fr}
+  .bento .big{grid-template-columns:1fr}
+  .palette{grid-template-columns:repeat(2,1fr)}
+  .icons{grid-template-columns:repeat(5,1fr)}
+  .screens{flex-wrap:wrap}
+  .screens img{flex-basis:200px}
+  .next{padding-inline-end:48px}
+  .next img{position:static;width:260px;margin:24px auto -68px}
+  .profile .photo{max-width:320px}
+}
+</style>
+
+<script>
+// keep desktop layout on small screens: scale the 1440px page down to fit
+(function(){var D=1440;function fit(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.zoom=w<D?(w/D):'';}fit();addEventListener('resize',fit);})();
+</script>
+<main dir="rtl" lang="he">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="bar"><span>משוב · קייס סטאדי</span><span>2026</span></div>
+    <div class="inner">
+      <div class="intro">
+        <span class="eyebrow">קייס סטאדי · UX/UI</span>
+        <h1><span class="a">משוב,</span><br>מחדש</h1>
+        <p class="desc">איפיון ועיצוב מחדש לאפליקציית משוב, מנקודת המבט של תלמידות ותלמידי תיכון. כדי שהתלמיד יוכל למצוא את המידע הדרוש במינימום זמן.</p>
+      </div>
+      <div class="visual layers" role="img" aria-label="מסך הבית של האפליקציה בטלפון, עם כרטיסי ציונים ואירועים שיוצאים מהמסך" style="aspect-ratio:1577/1711"><img class="" src="assets/fl-hero-phone.webp" alt="" style="left:9.575%;top:0.000%;width:61.509%"><img class="fl f1" src="assets/fl-hero-1.webp" alt="" style="left:39.569%;top:5.669%;width:60.431%"><img class="fl f2" src="assets/fl-hero-2.webp" alt="" style="left:0.000%;top:25.774%;width:30.057%"><img class="fl f3" src="assets/fl-hero-3.webp" alt="" style="left:27.901%;top:71.186%;width:62.080%"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 ABOUT -->
+<section class="about"><div class="wrap">
+  <div class="head"><span class="tag">01</span><h2>על הפרויקט</h2></div>
+  <div class="cols">
+    <p>כל תלמיד בתיכון בישראל מכיר את משוב. שם רואים ציונים, חיסורים, מערכת שעות והודעות מהמורים, בעצם את כל תמונת המצב הלימודית. מי שנכנס כדי לבדוק משהו פשוט, כמו כמה חיסר במתמטיקה, מגלה שצריך לעבור בין הרבה תפריטים, לנחש איפה המידע נמצא, ושכל המסכים נראים אותו דבר.</p>
+    <div><p>בפרויקט הזה בדקתי איך תלמידים משתמשים במשוב בפועל, מה מתסכל אותם ומה הם היו רוצים לראות, ועיצבתי מחדש את האפליקציה מנקודת המבט שלהם.</p><p class="note">*האפליקציה עוצבה באנגלית, כקונספט.</p></div>
+  </div>
+  <div class="goal"><span class="pill">המטרה</span><p>להפוך את הניווט באפליקציה לאינטואיטיבי וברור, שהנתונים יקפצו החוצה והתלמיד יקבל את המידע הנחוץ בכמה שפחות קליקים וחפירות בתפריטים.</p></div>
+  <div class="meta">
+    <div><b>קהל יעד</b><span>תלמידי תיכון</span></div>
+    <div><b>תפקיד</b><span>מחקר, UX ו-UI</span></div>
+    <div><b>משך</b><span>6 שבועות</span></div>
+    <div><b>כלים</b><span>פיגמה, סוכני AI</span></div>
+  </div>
+</div></section>
+
+<!-- 02 PROBLEM -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">02</span><h2>הבעיה</h2></div>
+  <div class="bento">
+    <div class="card big">
+      <span class="n">01</span>
+      <div>
+        <h3>מסע ארוך כדי לבדוק דברים בסיסיים.</h3>
+        <p>לדוגמה, כדי לבדוק כמה אחוזי חיסור יש לי במתמטיקה צריך לעבור 5 שלבים. פעולה בסיסית שתלמידים עושים הרבה הופכת למשימה מתישה.</p>
+      </div>
+    </div>
+    <div class="card peek"><span class="n">02</span><h3>מסך בית ריק מתוכן</h3><p>מסך הבית אמור לרכז את המידע הכי חשוב. כרגע אין לו שום יתרון על התפריט: הוא מראה בדיוק את אותם דברים ומבזבז את השטח הכי חשוב באפליקציה.</p><div class="shot"><img src="assets/problem-3.webp" alt="מסך הבית הנוכחי של משוב"></div></div>
+    <div class="card peek"><span class="n">03</span><h3>מעבר שנה ופרופיל מסורבל</h3><p>כל פעם שרוצים להתחבר לשנה אחרת או לפרופיל אחר באפליקציה צריך לצאת ולעשות את ההתחברות מחדש.</p><div class="shot"><img src="assets/problem-2.webp" alt="מסך ההתחברות הנוכחי של משוב"></div></div>
+    <div class="card peek"><span class="n">04</span><h3>המידע קבור בתפריטים</h3><p>התפריט ארוך ועמוס בפריטים שנראים אותו דבר, ואי אפשר לדעת מה נמצא איפה.</p><div class="shot"><img src="assets/problem-1.webp" alt="התפריט הנוכחי של משוב"></div></div>
+  </div>
+</div></section>
+
+<!-- 03 RESEARCH -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">03</span><h2>מחקר</h2></div>
+  <div class="methods"><span><b style="color:var(--body2)">סקר</b>  <b><span class="count" data-to="28">28</span> תלמידים</b></span><span><b style="color:var(--body2)">ראיונות</b>  <b>2</b></span><span><b style="color:var(--body2)">בדיקה</b> <b>של האפליקציה הקיימת</b></span></div>
+  <p class="sub">מהסקר</p>
+  <div class="stats">
+    <div class="card stat" data-v="60.7"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#E6E6E6" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">60.7%</text></svg><p>ביקשו לוח שמרכז מה המצב שלהם, בלי לחפור בתפריטים</p></div>
+    <div class="card stat" data-v="42.9"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#DFDFDF" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">42.9%</text></svg><p>מתקשים למצוא את המידע הדחוף במהירות</p></div>
+    <div class="card stat" data-v="32.1"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#DFDFDF" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">32.1%</text></svg><p>רוצים תזכורות רק למטלות דחופות</p></div>
+  </div>
+  <p class="sub">מהראיונות</p>
+  <div class="quotes">
+    <div class="card quote"><p>אני לא משתמשת בריבועים שבפתיחה, עדיף כבר ללכת לתפריט.</p></div>
+    <div class="card quote"><p>עד היום לא הבנתי איך עוברים שנה במשוב, כל פעם צריך לצאת ולהיכנס מחדש. סיוט.</p></div>
+    <div class="card quote"><p>היא לא אפליקציה נחמדה, אני נכנסת כי אין ברירה.</p></div>
+  </div>
+  <p class="conclusion">התלמידים רוצים לראות את המצב שלהם <mark>בלי לחפש.</mark></p>
+</div></section>
+
+<!-- 04 PERSONA -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">04</span><h2>פרסונה</h2></div>
+  <div class="card profile">
+    <div class="photo"><img src="assets/persona-photo.webp" alt="מרים, הפרסונה, תלמידת כיתה י״א"></div>
+    <div class="info">
+      <h3>מרים</h3>
+      <div class="tags"><span class="pill">17</span><span class="pill">כיתה י״א</span></div>
+      <p class="bio">תלמידה מאורגנת שרוצה לדעת איפה היא עומדת. נכנסת למשוב רק כשהיא צריכה משהו, לפני מבחן או כדי לבדוק חיסורים, ויוצאת מהר ככל האפשר.</p>
+    </div>
+    <div class="qwrap"><span class="mark" aria-hidden="true">”</span><p class="q">אני צריכה לעבוד קשה מדי רק כדי למצוא את המידע הבסיסי שלי, במקום שהאפליקציה פשוט תיתן לי אותו.</p></div>
+  </div>
+  <div class="blocks">
+    <div class="card"><h4>מטרות</h4><ul><li>לדעת בכל רגע מה המצב שלה בציונים ובחיסורים, כדי להרגיש רגועה ובשליטה.</li><li>להגיע למידע ספציפי בכמה שפחות לחיצות.</li><li>להסתדר לבד, בלי לבקש הסברים מהמורים.</li></ul></div>
+    <div class="card"><h4>תסכולים</h4><ul><li>מחפשת שעות כל נתון קטן שהיא רוצה לדעת.</li><li>תלויה במורות שיסבירו לה איפה נמצא כל דבר.</li><li>רגילה לאפליקציות מהירות, ומשוב מרגיש לה מיושן.</li></ul></div>
+    <div class="card"><h4>הרגלים</h4><ul><li>נכנסת רק ברגעים של צורך, ויוצאת ברגע שמצאה את מה שחיפשה.</li><li>משווה כל ממשק לאפליקציות שהיא משתמשת בהן ביום-יום.</li><li>כשמשהו לא נוח, מחפשת קיצור דרך במקום ללמוד אותו.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 05 JOURNEY -->
+<section class="journey"><div class="wrap">
+  <div class="head"><span class="tag">05</span><h2>מסע משתמש</h2></div>
+  <p class="task"><b>המשימה:</b> לבדוק כמה אחוזי חיסור יש לי במתמטיקה</p>
+  <img src="assets/journey-current.webp" alt="המסע הקיים: חמישה שלבים, ממסך הבית ועד אחוז החיסור, עם עקומת רגש יורדת">
+  <img src="assets/journey-desired.webp" alt="המסע הרצוי: שלושה שלבים, מקצועות, מתמטיקה ונוכחות">
+  <p class="big-line">מ-5 שלבים ל-3, <mark style="background:var(--lime);color:inherit;padding:0 .3em;border-radius:98px">בלי לנחש.</mark></p>
+</div></section>
+
+<!-- 06 METHOD -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">06</span><h2>שיטת העבודה</h2><p class="lead">לאורך הפרויקט עבדתי עם כמה סוכני AI, בכל אחד מהשלבים: במחקר, באפיון, בעיצוב ובהעברה לקוד. הם האיצו את העבודה, וההחלטות נשארו שלי. הנה דוגמה לעבודה עם שניים מהם.</p></div>
+  <div class="agent"><div class="layers" role="img" aria-label="סוכן הפרסונה מרים: בובה של מרים יושבת על כורסה, מסביבה השאלות ששאלתי אותה ומה עשיתי עם התשובות" style="aspect-ratio:2498/1520;max-width:1249px"><img src="assets/fl-miriam-base.webp" alt="" style="left:0;top:0;width:100%"><img class="fl f1" src="assets/fl-mir-1.webp" alt="" style="left:17.134%;top:49.474%;width:26.661%"><img class="fl f3" src="assets/fl-mir-2.webp" alt="" style="left:45.957%;top:31.316%;width:26.221%"><img class="" src="assets/fl-mir-doll.webp" alt="" style="left:37.510%;top:29.671%;width:20.416%"><img class="fl f2" src="assets/fl-mir-3.webp" alt="" style="left:53.122%;top:44.737%;width:29.464%"><img class="fl f4" src="assets/fl-mir-4.webp" alt="" style="left:14.972%;top:63.421%;width:31.545%"><img class="fl f2" src="assets/fl-mir-5.webp" alt="" style="left:21.137%;top:32.697%;width:24.940%"><img class="fl f1" src="assets/fl-mir-6.webp" alt="" style="left:51.121%;top:61.711%;width:32.066%"></div></div>
+  <div class="proof">
+    <div><span class="pill">מתוך השיחה עם מרים</span><p>העליתי מסך של דף מקצוע ושאלתי מה מרים חושבת. היא ענתה קודם כמו תלמידה, ואחר כך פירטה מה עובד ומה חסר לפי המחקר.</p></div>
+    <div class="shot"><img src="assets/chat-1.webp" alt="צילום מסך מהשיחה עם סוכן הפרסונה מרים"></div>
+  </div>
+  <div class="agent"><div class="layers" role="img" aria-label="סוכן העיצוב: רובוט על כורסה, מסביבו הצעות שלו וההחלטות שלי" style="aspect-ratio:2400/1400;max-width:1200px"><img src="assets/fl-design-base.webp" alt="" style="left:0;top:0;width:100%"><div class="grp fl f1" style="left:17.375%;top:60.071%;width:22.875%;aspect-ratio:549/261"><img src="assets/fl-des-1-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-1-1.webp" alt="" style="left:15.847%;top:46.360%;width:69.035%"></div><div class="grp fl f3" style="left:46.917%;top:35.000%;width:23.167%;aspect-ratio:556/252"><img src="assets/fl-des-2-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-2-1.webp" alt="" style="left:22.662%;top:49.206%;width:56.295%"></div><img class="" src="assets/fl-des-doll.webp" alt="" style="left:35.500%;top:38.071%;width:20.250%"><div class="grp fl f2" style="left:50.625%;top:59.357%;width:24.042%;aspect-ratio:577/255"><img src="assets/fl-des-3-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-3-1.webp" alt="" style="left:31.889%;top:53.333%;width:56.672%"></div><div class="grp fl f4" style="left:20.500%;top:41.500%;width:23.417%;aspect-ratio:562/251"><img src="assets/fl-des-4-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-4-1.webp" alt="" style="left:6.406%;top:49.004%;width:83.986%"></div></div></div>
+  <div class="proof">
+    <div><span class="pill">מתוך בניית סוכן העיצוב</span><p>הגדרתי לסוכן כללים של צבעים, ריווח וגריד, כדי שכל מסך חדש ייבנה באותה שיטה ולא ימציא סגנון משלו.</p></div>
+    <div class="shot"><img src="assets/chat-2.webp" alt="צילום מסך מבניית סוכן העיצוב"></div>
+  </div>
+</div></section>
+
+<!-- 07 WIREFRAMES -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">07</span><h2>וויירפריימים</h2></div><p class="wf-hint"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3v10.5l-2.2-2.2a1.6 1.6 0 0 0-2.3 2.3L9.6 19a6 6 0 0 0 4.2 1.8h.2a5 5 0 0 0 5-5V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V10a1.5 1.5 0 0 0-3 0V3a1.5 1.5 0 0 0-3 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="t-hover">מעבירים את העכבר על מסך ורואים איך הוא נראה בעיצוב הסופי</span><span class="t-touch">לוחצים על מסך ורואים איך הוא נראה בעיצוב הסופי</span></p>
+  <div class="scroll-wrap"><div class="hscroll" tabindex="0" aria-label="וויירפריימים, גלילה לצדדים">
+    <span class="wf" tabindex="0"><img src="assets/wire-9.webp" onerror="this.parentNode.remove()" alt="וויירפריים: מסך כניסה"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-9.webp" alt="העיצוב הסופי: מסך פתיחה" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-1.webp" alt="וויירפריים: התחברות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-1.webp" alt="העיצוב הסופי: התחברות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-2.webp" alt="וויירפריים: מסך הבית, ציונים"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-2.webp" alt="העיצוב הסופי: מסך הבית, ציונים" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-3.webp" alt="וויירפריים: מסך הבית, נוכחות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-3.webp" alt="העיצוב הסופי: מסך הבית, נוכחות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-4.webp" alt="וויירפריים: דואר"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-4.webp" alt="העיצוב הסופי: דואר" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-10.webp" alt="וויירפריים: דואר, הודעה פתוחה"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-10.webp" alt="העיצוב הסופי: דואר, סינון" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-5.webp" alt="וויירפריים: משימות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-5.webp" alt="העיצוב הסופי: משימות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-6.webp" alt="וויירפריים: מערכת שעות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-6.webp" alt="העיצוב הסופי: מערכת שעות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-11.webp" alt="וויירפריים: מערכת שעות, תצוגה נוספת"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-11.webp" alt="העיצוב הסופי: מערכת שעות, חודש" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-7.webp" alt="וויירפריים: מקצועות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-7.webp" alt="העיצוב הסופי: מקצועות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-8.webp" alt="וויירפריים: דף מקצוע"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-8.webp" alt="העיצוב הסופי: דף מקצוע" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-12.webp" alt="וויירפריים: דף מקצוע, נוכחות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-12.webp" alt="העיצוב הסופי: דף מקצוע, נוכחות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-13.webp" alt="וויירפריים: דף מקצוע, משימות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-13.webp" alt="העיצוב הסופי: דף מקצוע, משימות" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span>
+  <span class="wf" tabindex="0"><img src="assets/wire-14.webp" alt="וויירפריים: ציונים שוטפים"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-14.webp" alt="העיצוב הסופי: ציונים שוטפים, מחולקים לפי חודשים" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-15.webp" alt="וויירפריים: ציוני בגרות"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-15.webp" alt="העיצוב הסופי: ציוני בגרות עם ציון שנתי, סופי ובגרות" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-16.webp" alt="וויירפריים: בקשת הצדקה"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-16.webp" alt="העיצוב הסופי: בקשות שהוגשו ובקשת הצדקה חדשה" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-17.webp" alt="וויירפריים: סטטוס בקשה"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-17.webp" alt="העיצוב הסופי: סטטוס הבקשה עם שלבי נשלח, נקרא, ממתין לאישור" decoding="async"></span></span></span>
+  </div></div>
+</div></section>
+
+<!-- 08 DESIGN SYSTEM -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">08</span><h2 style="font-family:var(--f-display)">Design System</h2></div>
+  <div class="ds">
+    <div>
+      <h3 class="sub" style="font-size:28px">צבעים</h3>
+      <div class="palette" dir="rtl">
+        <div class="pal"><div class="main dark" style="background:var(--navy)"><div><b>Navy</b><small>טקסט ופעולות</small></div><code>232C51</code></div><div class="row dark" style="background:var(--navy-900)"><span>900</span><span>061243</span></div></div>
+        <div class="pal"><div class="main" style="background:var(--sage)"><div><b>Sage</b><small>משטחים ומצב פעיל</small></div><code>C3D8C5</code></div><div class="row" style="background:var(--sage-300)"><span>300</span><span>B1CAB3</span></div><div class="row" style="background:var(--sage-400)"><span>400</span><span>96BA99</span></div></div>
+        <div class="pal"><div class="main" style="background:var(--lime)"><div><b>Lime</b><small>מה שהושלם</small></div><code>CFE7A8</code></div></div>
+        <div class="pal"><div class="main" style="background:var(--gray-50)"><div><b>Neutral</b><small>רקעים וקווים</small></div><code>F4F4F4</code></div><div class="row" style="background:#fff"><span>0</span><span>FFFFFF</span></div><div class="row" style="background:var(--gray-100)"><span>100</span><span>E6E6E6</span></div><div class="row" style="background:var(--gray-200)"><span>200</span><span>D9D9D9</span></div><div class="row" style="background:var(--gray-300)"><span>300</span><span>C9C9C9</span></div><div class="row dark" style="background:var(--gray-700)"><span>700</span><span>333333</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>טיפוגרפיה</h3>
+      <div class="typo">
+        <div>
+          <div class="t"><span style="font:700 20px var(--f-body)">שלום, מרים</span><small>Bold · 20</small></div>
+          <div class="t"><span style="font:700 16px var(--f-body)">שלום, מרים</span><small>Bold · 16</small></div>
+          <div class="t"><span style="font:700 14px var(--f-body)">שלום, מרים</span><small>Bold · 14</small></div>
+          <div class="t"><span style="font:400 14px var(--f-body)">שלום, מרים</span><small>Regular · 14</small></div>
+          <div class="t"><span style="font:400 12px var(--f-body)">שלום, מרים</span><small>Regular · 12</small></div>
+          <div class="t"><span style="font:400 10px var(--f-body)">שלום, מרים</span><small>Regular · 10</small></div>
+        </div>
+        <div dir="ltr">
+          <div class="t"><span style="font:36px var(--f-app)">Mashov 92</span><small>Paytone · 36</small></div>
+          <div class="t"><span style="font:24px var(--f-app)">Mashov 92</span><small>Paytone · 24</small></div>
+          <div class="t"><span style="font:16px var(--f-app)">Mashov 92</span><small>Paytone · 16</small></div>
+          <div class="t"><span style="font:12px var(--f-app)">Mashov 92</span><small>Paytone · 12</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>אייקונים</h3>
+      <div class="icons" id="icons"></div>
+    </div>
+    <div class="card logo-card">
+      <div class="logo-show"><img src="assets/logo-icon.svg" alt="אייקון האפליקציה"><span class="word" dir="ltr">Mashov</span></div>
+      <div class="mock"><img src="assets/ds-logo-mockup.webp" alt="האייקון של משוב במסך הבית של טלפון"></div>
+    </div>
+    <div class="card"><h3>קומפוננטות</h3><img src="assets/ds-components.webp" alt="קומפוננטות: סרגל הניווט בחמשת הטאבים, כרטיס משימה בשלושה מצבים, שורות ציון, כפתורים, תגיות וטוגל"></div>
+    <div class="card"><h3>מדבקות</h3><img src="assets/stickers.webp" alt="מדבקות: דמות הכובע במסך ההתחברות, ביום בלי לימודים ובסיום המשימות, ומדבקות המקצועות"><div class="subjects" aria-label="מדבקות המקצועות"><img src="assets/subj-atom.svg" width="109" height="109" alt=""><img src="assets/subj-graph.svg" width="106" height="106" alt=""><img src="assets/subj-aa.svg" width="104" height="104" alt=""><img src="assets/subj-book.svg" width="107" height="107" alt=""><img src="assets/subj-microscope.svg" width="106" height="138" alt=""><img src="assets/subj-pen.svg" width="104" height="104" alt=""><img src="assets/subj-pencil.svg" width="107" height="107" alt=""><img src="assets/subj-laptop.svg" width="106" height="106" alt=""><img src="assets/subj-globe.svg" width="103" height="103" alt=""></div></div>
+  </div>
+</div></section>
+
+<!-- 09 SOLUTION -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">09</span><h2>הפתרון</h2></div>
+  <div>
+    <div class="sol"><div class="txt"><span class="num">01</span><h3>דף לכל מקצוע</h3><span class="pill">הבעיה: מסע ארוך כדי לבדוק דברים בסיסיים</span><p>ציונים, נוכחות ומשימות של מקצוע אחד במקום אחד. אחוז החיסור מופיע מיד בטאב הנוכחות.</p></div>
+      <div class="screens"><img src="assets/sol-1.webp" alt="דף מקצוע: ציונים"><img src="assets/sol-2.webp" alt="דף מקצוע: נוכחות"><img src="assets/sol-3.webp" alt="דף מקצוע: משימות"></div></div>
+    <div class="sol"><div class="txt"><span class="num">02</span><h3>מסך בית עם מה שחשוב</h3><span class="pill">הבעיה: מסך בית ריק מתוכן</span><p>ציונים אחרונים, אירועי נוכחות ומה שמתקרב השבוע, כבר ברגע שנכנסים לאפליקציה.</p></div>
+      <div class="screens"><img src="assets/sol-4.webp" alt="מסך הבית: ציונים אחרונים"><img src="assets/sol-5.webp" alt="מסך הבית: אירועים אחרונים"><img src="assets/sol-6.webp" alt="מסך הבית: מה מתקרב"></div></div>
+    <div class="sol"><div class="txt"><span class="num">03</span><h3>החלפת שנה ופרופיל בלחיצה</h3><span class="pill">הבעיה: מעבר שנה ופרופיל מסורבל</span><p>השנה והחשבון מופיעים בראש המסך. לחיצה פותחת חלון קטן, בלי לצאת ולהתחבר מחדש.</p></div>
+      <div class="screens"><img src="assets/sol-7.webp" alt="מסך הבית עם השם והשנה בראש המסך"><img src="assets/sol-8.webp" alt="חלון החלפת החשבון"></div></div>
+    <div class="sol"><div class="txt"><span class="num">04</span><h3>ניווט שרואים</h3><span class="pill">הבעיה: המידע קבור בתפריטים</span><p>סרגל צף עם חמשת האזורים העיקריים, וכל השאר מרוכז בתפריט "עוד" קצר.</p></div>
+      <div class="screens"><img src="assets/sol-9.webp" alt="תפריט עוד פתוח"><img src="assets/sol-10.webp" alt="תיבת הדואר"></div></div>
+    <div class="sol edge"><div class="txt"><span class="pill">מצבי קצה</span><h3>גם כשאין מה להציג</h3><p>מסך ריק נראה כמו תקלה. במצבים האלה האפליקציה אומרת מה קורה, כדי שלא יישאר ספק.</p></div>
+      <div class="screens"><span class="swap sip"><img src="assets/edge-tasks-rest.webp" alt="אין משימות להגשה: הדמות נחה על כיסא נוח"><img class="b" src="assets/edge-tasks-sip.webp" alt=""></span><span class="swap blink"><img src="assets/edge-noschool-closed.webp" alt="יום חופש: הדמות ישנה במיטה"><img class="b" src="assets/edge-noschool-open.webp" alt=""></span></div></div>
+  </div>
+</div></section>
+
+<!-- 10 CLOSING -->
+<section class="closing"><div class="wrap">
+  <div class="head"><span class="tag">10</span><h2>מרים פותחת את האפליקציה ויודעת מה המצב.</h2><p class="lead">לאפליקציה הזו נכנסים כי צריך, וזה בסדר. המטרה הייתה שהכניסה תהיה קצרה: לראות את המצב, להבין, ולצאת.</p></div>
+  <p class="sub">מה למדתי</p>
+  <div class="learn">
+    <div><span class="num">01</span><b>לשאול לפני שמעצבים</b><p>כמעט הוספתי בוט צ׳אט, כי זה נשמע חדשני. השאלה "היית משתמשת בזה?" הבהירה לי שמרים לא רוצה לשאול, היא רוצה לראות.</p></div>
+    <div><span class="num">02</span><b>פרטים קטנים משנים תחושה</b><p>תאריך באדום הפך משימה רגילה למשהו מלחיץ. תגית קטנה בנייבי עושה את אותה עבודה, בלי הלחץ.</p></div>
+    <div><span class="num">03</span><b>מערכת עיצוב חוסכת החלטות</b><p>ברגע שהיו לי משתנים וקומפוננטות, כל מסך חדש נבנה מהר יותר ונראה חלק מאותה אפליקציה.</p></div>
+  </div>
+  <div class="next">
+    <div><h3>מה הלאה</h3><p>לבדוק את האפליקציה עם תלמידות ותלמידים אמיתיים, ולבנות גרסה להורים שיש להם כמה ילדים במערכת.</p><div class="ctas"><a class="cta" id="app" href="https://mashov-design-system.vercel.app/login" target="_blank" rel="noopener">לצפייה באפליקציה <span aria-hidden="true">←</span></a><a class="cta ghost" href="https://github.com/DvoryCohen/mashov-design-system" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>לצפייה בקוד ב-GitHub</a></div></div>
+    <img id="mascot" src="assets/mascot-hello.webp" alt="דמות הכובע אומרת שלום">
+  </div>
+  <p class="thanks">תודה שקראתם!</p>
+</div></section>
+
+</main>
+<script>
+// icons grid
+(function(){var g=document.getElementById('icons');for(var i=1;i<=30;i++){var s=document.createElement('span');var im=document.createElement('img');im.src='assets/icon-'+i+'.svg';im.alt='';s.appendChild(im);g.appendChild(s);}})();
+// wireframe scroll indicator
+(function(){var sc=document.querySelector(".hscroll"),t=document.getElementById("thumb");if(!sc||!t)return;function u(){var m=sc.scrollWidth-sc.clientWidth;var p=m>0?Math.abs(sc.scrollLeft)/m:0;t.style.right=(p*(120-44))+"px";}sc.addEventListener("scroll",u,{passive:true});u();})();
+// wireframes: tap on touch
+(function(){var wfs=[].slice.call(document.querySelectorAll('.wf'));if(!wfs.length)return;
+wfs.forEach(function(w){w.addEventListener('click',function(){if(!matchMedia('(hover:none)').matches)return;var o=w.classList.contains('open');wfs.forEach(function(x){x.classList.remove('open')});if(!o)w.classList.add('open');});});
+})();
+// donuts + count-up
+(function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,L=2*Math.PI*76;
+function run(el,to,dec,set){if(reduce){set(to);return;}var t0=null,D=1600;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);set(to*e);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+document.querySelectorAll('.stat').forEach(function(c){var v=parseFloat(c.dataset.v),a=c.querySelector('.arc'),tx=c.querySelector('text');a.setAttribute('transform','rotate(-90 90 90)');
+ c._set=function(x){a.setAttribute('stroke-dasharray',(L*x/100)+' '+L);tx.textContent=x.toFixed(1)+'%';};c._set(reduce?v:0);c._go=function(){run(c,v,1,c._set)};});
+document.querySelectorAll('.count').forEach(function(c){var v=+c.dataset.to;c._set=function(x){c.textContent=Math.round(x)};if(!reduce)c._set(0);c._go=function(){run(c,v,0,c._set)};});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._go();io.unobserve(e.target);}})},{threshold:.5});
+document.querySelectorAll('.stat,.count').forEach(function(el){io.observe(el)});
+var m=document.getElementById('mascot');if(m){var io2=new IntersectionObserver(function(es){es.forEach(function(e){m.classList.toggle('wave',e.isIntersecting)})},{threshold:.4});io2.observe(m);}
+})();
+</script>
+
+</body></html>
