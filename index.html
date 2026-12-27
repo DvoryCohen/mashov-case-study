@@ -1,5 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>משוב, מחדש</title>
+<script>
+(function(){var l='en';try{var s=localStorage.getItem('cs-lang');if(s==='he'||s==='en')l=s;}catch(e){}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();
+</script>
+<title>Mashov, reimagined · Case study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,12 +246,224 @@ p{margin:0}
   .next img{position:static;width:260px;margin:24px auto -68px}
   .profile .photo{max-width:320px}
 }
+
+/* language */
+html[data-lang="en"] main[lang="he"],html[data-lang="he"] main[lang="en"]{display:none}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--sage);direction:ltr}
+.lang button{border:0;background:transparent;color:var(--navy);font:600 14px var(--f-body);padding:6px 14px;border-radius:999px;cursor:pointer;line-height:1.2}
+.lang button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.lang button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.hero .bar{align-items:center}
+main[dir="ltr"] .next img{left:auto;right:180px}
+main[dir="ltr"] .next{padding-inline-end:600px}
 </style>
 
 <script>
 // keep desktop layout on small screens: scale the 1440px page down to fit
 (function(){var D=1440;function fit(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.zoom=w<D?(w/D):'';}fit();addEventListener('resize',fit);})();
 </script>
+<main dir="ltr" lang="en">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="bar"><span>Mashov · Case study</span><div class="lang" role="group" aria-label="שפה / Language"><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="he" lang="he">עברית</button></div></div>
+    <div class="inner">
+      <div class="intro">
+        <span class="eyebrow">Case study · UX/UI</span>
+        <h1><span class="a">Mashov,</span><br>reimagined</h1>
+        <p class="desc">A UX research and redesign of Mashov, Israel's school management app, from the point of view of high school students, so they can find what they need in as little time as possible.</p>
+      </div>
+      <div class="visual layers" role="img" aria-label="The app's home screen on a phone, with grade and event cards floating out of the screen" style="aspect-ratio:1577/1711"><img class="" src="assets/fl-hero-phone.webp" alt="" style="left:9.575%;top:0.000%;width:61.509%"><img class="fl f1" src="assets/fl-hero-1.webp" alt="" style="left:39.569%;top:5.669%;width:60.431%"><img class="fl f2" src="assets/fl-hero-2.webp" alt="" style="left:0.000%;top:25.774%;width:30.057%"><img class="fl f3" src="assets/fl-hero-3.webp" alt="" style="left:27.901%;top:71.186%;width:62.080%"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 ABOUT -->
+<section class="about"><div class="wrap">
+  <div class="head"><span class="tag">01</span><h2>About the project</h2></div>
+  <div class="cols">
+    <p>Every high school student in Israel knows Mashov. It holds grades, absences, the class schedule and messages from teachers: the whole picture of a student's school life. But anyone who opens it to check something simple, like how many math classes they missed, finds themselves moving between menus, guessing where the information lives, on screens that all look the same.</p>
+    <div><p>In this project I looked at how students actually use Mashov, what frustrates them and what they wish they could see, and redesigned the app from their point of view.</p><p class="note">*The app was designed in English, as a concept.</p></div>
+  </div>
+  <div class="goal"><span class="pill">The goal</span><p>Make navigating the app clear and intuitive, so the data stands out and students get what they need in as few taps as possible, without digging through menus.</p></div>
+  <div class="meta">
+    <div><b>Audience</b><span>High school students</span></div>
+    <div><b>Role</b><span>Research, UX and UI</span></div>
+    <div><b>Timeline</b><span>6 weeks</span></div>
+    <div><b>Tools</b><span>Figma, AI agents</span></div>
+  </div>
+</div></section>
+
+<!-- 02 PROBLEM -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">02</span><h2>The problem</h2></div>
+  <div class="bento">
+    <div class="card big">
+      <span class="n">01</span>
+      <div>
+        <h3>A long journey to check basic things.</h3>
+        <p>Checking my absence rate in math, for example, takes 5 steps. A basic action students do all the time becomes an exhausting task.</p>
+      </div>
+    </div>
+    <div class="card peek"><span class="n">02</span><h3>A home screen with nothing on it</h3><p>The home screen should bring together what matters most. Right now it has no advantage over the menu: it shows the same things and wastes the most valuable space in the app.</p><div class="shot"><img src="assets/problem-3.webp" alt="Mashov's current home screen"></div></div>
+    <div class="card peek"><span class="n">03</span><h3>Switching year or profile is a hassle</h3><p>Every time you want to see another school year or another profile, you have to log out and log in again.</p><div class="shot"><img src="assets/problem-2.webp" alt="Mashov's current login screen"></div></div>
+    <div class="card peek"><span class="n">04</span><h3>Information buried in menus</h3><p>The menu is long and packed with items that all look alike, so there's no way to know what is where.</p><div class="shot"><img src="assets/problem-1.webp" alt="Mashov's current menu"></div></div>
+  </div>
+</div></section>
+
+<!-- 03 RESEARCH -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">03</span><h2>Research</h2></div>
+  <div class="methods"><span><b style="color:var(--body2)">Survey</b>  <b><span class="count" data-to="28">28</span> students</b></span><span><b style="color:var(--body2)">Interviews</b>  <b>2</b></span><span><b style="color:var(--body2)">Review</b> <b>of the current app</b></span></div>
+  <p class="sub">From the survey</p>
+  <div class="stats">
+    <div class="card stat" data-v="60.7"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#E6E6E6" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">60.7%</text></svg><p>asked for one place that shows where they stand, without digging through menus</p></div>
+    <div class="card stat" data-v="42.9"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#DFDFDF" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">42.9%</text></svg><p>struggle to find urgent information quickly</p></div>
+    <div class="card stat" data-v="32.1"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#DFDFDF" stroke-width="16"/><circle class="arc" cx="90" cy="90" r="76" fill="none" stroke="#232C51" stroke-width="16" stroke-linecap="round"/><text x="90" y="102" text-anchor="middle" fill="#232C51" font-family="Fredoka, sans-serif" font-weight="700" font-size="34">32.1%</text></svg><p>want reminders only for urgent tasks</p></div>
+  </div>
+  <p class="sub">From the interviews</p>
+  <div class="quotes">
+    <div class="card quote"><p>I don't use the tiles on the home screen. I'd rather just go to the menu.</p></div>
+    <div class="card quote"><p>I still don't get how to switch years in Mashov. Every time I have to log out and back in. A nightmare.</p></div>
+    <div class="card quote"><p>It's not a nice app. I only open it because I have to.</p></div>
+  </div>
+  <p class="conclusion">Students want to see where they stand <mark>without searching.</mark></p>
+</div></section>
+
+<!-- 04 PERSONA -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">04</span><h2>Persona</h2></div>
+  <div class="card profile">
+    <div class="photo"><img src="assets/persona-photo.webp" alt="Miriam, the persona, an 11th grade student"></div>
+    <div class="info">
+      <h3>Miriam</h3>
+      <div class="tags"><span class="pill">17</span><span class="pill">11th grade</span></div>
+      <p class="bio">An organized student who wants to know where she stands. She opens Mashov only when she needs something, before a test or to check absences, and leaves as fast as she can.</p>
+    </div>
+    <div class="qwrap"><span class="mark" aria-hidden="true">”</span><p class="q">I have to work way too hard just to find my basic information, instead of the app simply giving it to me.</p></div>
+  </div>
+  <div class="blocks">
+    <div class="card"><h4>Goals</h4><ul><li>Know her grades and absences at any moment, so she feels calm and in control.</li><li>Reach specific information in as few taps as possible.</li><li>Manage on her own, without asking teachers to explain.</li></ul></div>
+    <div class="card"><h4>Frustrations</h4><ul><li>Spends ages looking for every small detail she wants to know.</li><li>Depends on teachers to show her where things are.</li><li>She's used to fast apps, and Mashov feels outdated.</li></ul></div>
+    <div class="card"><h4>Habits</h4><ul><li>Opens the app only when she needs to, and leaves as soon as she finds what she came for.</li><li>Compares every interface to the apps she uses every day.</li><li>When something is awkward, she looks for a shortcut instead of learning it.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 05 JOURNEY -->
+<section class="journey"><div class="wrap">
+  <div class="head"><span class="tag">05</span><h2>User journey</h2></div>
+  <p class="task"><b>The task:</b> check my absence rate in math</p>
+  <img src="assets/journey-current.webp" alt="Current journey: five steps from the home screen to the absence rate, with a falling emotion curve">
+  <img src="assets/journey-desired.webp" alt="Desired journey: three steps, Subjects, Math and Attendance">
+  <p class="big-line">From 5 steps to 3, <mark style="background:var(--lime);color:inherit;padding:0 .3em;border-radius:98px">no guessing.</mark></p>
+</div></section>
+
+<!-- 06 METHOD -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">06</span><h2>How I worked</h2><p class="lead">Throughout the project I worked with several AI agents at every stage: research, UX, visual design and the handoff to code. They sped up the work, and the decisions stayed mine. Here is how I worked with two of them.</p></div>
+  <div class="agent"><div class="layers" role="img" aria-label="The Miriam persona agent: Miriam sitting in an armchair, surrounded by the questions I asked her and what I did with her answers" style="aspect-ratio:2498/1520;max-width:1249px"><img src="assets/fl-miriam-base.webp" alt="" style="left:0;top:0;width:100%"><img class="fl f1" src="assets/fl-mir-1.webp" alt="" style="left:17.134%;top:49.474%;width:26.661%"><img class="fl f3" src="assets/fl-mir-2.webp" alt="" style="left:45.957%;top:31.316%;width:26.221%"><img class="" src="assets/fl-mir-doll.webp" alt="" style="left:37.510%;top:29.671%;width:20.416%"><img class="fl f2" src="assets/fl-mir-3.webp" alt="" style="left:53.122%;top:44.737%;width:29.464%"><img class="fl f4" src="assets/fl-mir-4.webp" alt="" style="left:14.972%;top:63.421%;width:31.545%"><img class="fl f2" src="assets/fl-mir-5.webp" alt="" style="left:21.137%;top:32.697%;width:24.940%"><img class="fl f1" src="assets/fl-mir-6.webp" alt="" style="left:51.121%;top:61.711%;width:32.066%"></div></div>
+  <div class="proof">
+    <div><span class="pill">From a conversation with Miriam</span><p>I shared a subject page and asked what Miriam thinks. She first answered as a student would, then broke down what works and what's missing, based on the research.</p></div>
+    <div class="shot"><img src="assets/chat-1.webp" alt="Screenshot of a conversation with the Miriam persona agent"></div>
+  </div>
+  <div class="agent"><div class="layers" role="img" aria-label="The design agent: a robot in an armchair, surrounded by its suggestions and my decisions" style="aspect-ratio:2400/1400;max-width:1200px"><img src="assets/fl-design-base.webp" alt="" style="left:0;top:0;width:100%"><div class="grp fl f1" style="left:17.375%;top:60.071%;width:22.875%;aspect-ratio:549/261"><img src="assets/fl-des-1-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-1-1.webp" alt="" style="left:15.847%;top:46.360%;width:69.035%"></div><div class="grp fl f3" style="left:46.917%;top:35.000%;width:23.167%;aspect-ratio:556/252"><img src="assets/fl-des-2-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-2-1.webp" alt="" style="left:22.662%;top:49.206%;width:56.295%"></div><img class="" src="assets/fl-des-doll.webp" alt="" style="left:35.500%;top:38.071%;width:20.250%"><div class="grp fl f2" style="left:50.625%;top:59.357%;width:24.042%;aspect-ratio:577/255"><img src="assets/fl-des-3-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-3-1.webp" alt="" style="left:31.889%;top:53.333%;width:56.672%"></div><div class="grp fl f4" style="left:20.500%;top:41.500%;width:23.417%;aspect-ratio:562/251"><img src="assets/fl-des-4-0.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%"><img src="assets/fl-des-4-1.webp" alt="" style="left:6.406%;top:49.004%;width:83.986%"></div></div></div>
+  <div class="proof">
+    <div><span class="pill">From building the design agent</span><p>I gave the agent rules for color, spacing and grid, so every new screen is built the same way instead of inventing a style of its own.</p></div>
+    <div class="shot"><img src="assets/chat-2.webp" alt="Screenshot from building the design agent"></div>
+  </div>
+</div></section>
+
+<!-- 07 WIREFRAMES -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">07</span><h2>Wireframes</h2></div><p class="wf-hint"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3v10.5l-2.2-2.2a1.6 1.6 0 0 0-2.3 2.3L9.6 19a6 6 0 0 0 4.2 1.8h.2a5 5 0 0 0 5-5V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V10a1.5 1.5 0 0 0-3 0V3a1.5 1.5 0 0 0-3 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="t-hover">Hover over a screen to see its final design</span><span class="t-touch">Tap a screen to see its final design</span></p>
+  <div class="scroll-wrap"><div class="hscroll" tabindex="0" aria-label="Wireframes, scroll sideways">
+    <span class="wf" tabindex="0"><img src="assets/wire-9.webp" onerror="this.parentNode.remove()" alt="Wireframe: Splash screen"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-9.webp" alt="Final design: Splash screen" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-1.webp" alt="Wireframe: Login"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-1.webp" alt="Final design: Login" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-2.webp" alt="Wireframe: Home, grades"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-2.webp" alt="Final design: Home, grades" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-3.webp" alt="Wireframe: Home, attendance"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-3.webp" alt="Final design: Home, attendance" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-4.webp" alt="Wireframe: Mail"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-4.webp" alt="Final design: Mail" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-10.webp" alt="Wireframe: Mail, message open"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-10.webp" alt="Final design: Mail, filter" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-5.webp" alt="Wireframe: Tasks"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-5.webp" alt="Final design: Tasks" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-6.webp" alt="Wireframe: Schedule"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-6.webp" alt="Final design: Schedule" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-11.webp" alt="Wireframe: Schedule, another view"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-11.webp" alt="Final design: Schedule, month" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-7.webp" alt="Wireframe: Subjects"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-7.webp" alt="Final design: Subjects" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-8.webp" alt="Wireframe: Subject page"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-8.webp" alt="Final design: Subject page" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-12.webp" alt="Wireframe: Subject page, attendance"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-12.webp" alt="Final design: Subject page, attendance" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-13.webp" alt="Wireframe: Subject page, tasks"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-13.webp" alt="Final design: Subject page, tasks" decoding="async" onerror="this.closest(\'.fwrap\').remove()"></span></span></span>
+  <span class="wf" tabindex="0"><img src="assets/wire-14.webp" alt="Wireframe: Ongoing grades"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-14.webp" alt="Final design: Ongoing grades, grouped by month" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-15.webp" alt="Wireframe: Bagrut grades"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-15.webp" alt="Final design: Bagrut grades with annual, final and exam grades" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-16.webp" alt="Wireframe: Justification request"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-16.webp" alt="Final design: Submitted requests and a new justification request" decoding="async"></span></span></span><span class="wf" tabindex="0"><img src="assets/wire-17.webp" alt="Wireframe: Request status"><span class="fwrap" aria-hidden="false"><span class="fmask"><img class="final" src="assets/final-17.webp" alt="Final design: Request status with sent, read and pending steps" decoding="async"></span></span></span>
+  </div></div>
+</div></section>
+
+<!-- 08 DESIGN SYSTEM -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">08</span><h2 style="font-family:var(--f-display)">Design System</h2></div>
+  <div class="ds">
+    <div>
+      <h3 class="sub" style="font-size:28px">Colors</h3>
+      <div class="palette" dir="ltr">
+        <div class="pal"><div class="main dark" style="background:var(--navy)"><div><b>Navy</b><small>Text and actions</small></div><code>232C51</code></div><div class="row dark" style="background:var(--navy-900)"><span>900</span><span>061243</span></div></div>
+        <div class="pal"><div class="main" style="background:var(--sage)"><div><b>Sage</b><small>Surfaces and active states</small></div><code>C3D8C5</code></div><div class="row" style="background:var(--sage-300)"><span>300</span><span>B1CAB3</span></div><div class="row" style="background:var(--sage-400)"><span>400</span><span>96BA99</span></div></div>
+        <div class="pal"><div class="main" style="background:var(--lime)"><div><b>Lime</b><small>Completed items</small></div><code>CFE7A8</code></div></div>
+        <div class="pal"><div class="main" style="background:var(--gray-50)"><div><b>Neutral</b><small>Backgrounds and lines</small></div><code>F4F4F4</code></div><div class="row" style="background:#fff"><span>0</span><span>FFFFFF</span></div><div class="row" style="background:var(--gray-100)"><span>100</span><span>E6E6E6</span></div><div class="row" style="background:var(--gray-200)"><span>200</span><span>D9D9D9</span></div><div class="row" style="background:var(--gray-300)"><span>300</span><span>C9C9C9</span></div><div class="row dark" style="background:var(--gray-700)"><span>700</span><span>333333</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Typography</h3>
+      <div class="typo">
+        <div>
+          <div class="t"><span style="font:700 20px var(--f-body)">Hello, Miriam</span><small>Bold · 20</small></div>
+          <div class="t"><span style="font:700 16px var(--f-body)">Hello, Miriam</span><small>Bold · 16</small></div>
+          <div class="t"><span style="font:700 14px var(--f-body)">Hello, Miriam</span><small>Bold · 14</small></div>
+          <div class="t"><span style="font:400 14px var(--f-body)">Hello, Miriam</span><small>Regular · 14</small></div>
+          <div class="t"><span style="font:400 12px var(--f-body)">Hello, Miriam</span><small>Regular · 12</small></div>
+          <div class="t"><span style="font:400 10px var(--f-body)">Hello, Miriam</span><small>Regular · 10</small></div>
+        </div>
+        <div dir="ltr">
+          <div class="t"><span style="font:36px var(--f-app)">Mashov 92</span><small>Paytone · 36</small></div>
+          <div class="t"><span style="font:24px var(--f-app)">Mashov 92</span><small>Paytone · 24</small></div>
+          <div class="t"><span style="font:16px var(--f-app)">Mashov 92</span><small>Paytone · 16</small></div>
+          <div class="t"><span style="font:12px var(--f-app)">Mashov 92</span><small>Paytone · 12</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Icons</h3>
+      <div class="icons icons-fill"></div>
+    </div>
+    <div class="card logo-card">
+      <div class="logo-show"><img src="assets/logo-icon.svg" alt="App icon"><span class="word" dir="ltr">Mashov</span></div>
+      <div class="mock"><img src="assets/ds-logo-mockup.webp" alt="The Mashov icon on a phone's home screen"></div>
+    </div>
+    <div class="card"><h3>Components</h3><img src="assets/ds-components.webp" alt="Components: the navigation bar in five tabs, a task card in three states, grade rows, buttons, tags and a toggle"></div>
+    <div class="card"><h3>Stickers</h3><img src="assets/stickers.webp" alt="Stickers: the cap character on the login screen, on a day off and when all tasks are done, plus the subject stickers"><div class="subjects" aria-label="Subject stickers"><img src="assets/subj-atom.svg" width="109" height="109" alt=""><img src="assets/subj-graph.svg" width="106" height="106" alt=""><img src="assets/subj-aa.svg" width="104" height="104" alt=""><img src="assets/subj-book.svg" width="107" height="107" alt=""><img src="assets/subj-microscope.svg" width="106" height="138" alt=""><img src="assets/subj-pen.svg" width="104" height="104" alt=""><img src="assets/subj-pencil.svg" width="107" height="107" alt=""><img src="assets/subj-laptop.svg" width="106" height="106" alt=""><img src="assets/subj-globe.svg" width="103" height="103" alt=""></div></div>
+  </div>
+</div></section>
+
+<!-- 09 SOLUTION -->
+<section><div class="wrap">
+  <div class="head"><span class="tag">09</span><h2>The solution</h2></div>
+  <div>
+    <div class="sol"><div class="txt"><span class="num">01</span><h3>A page for every subject</h3><span class="pill">Problem: a long journey to check basic things</span><p>Grades, attendance and tasks for one subject, all in one place. The absence rate is right there on the attendance tab.</p></div>
+      <div class="screens"><img src="assets/sol-1.webp" alt="Subject page: grades"><img src="assets/sol-2.webp" alt="Subject page: attendance"><img src="assets/sol-3.webp" alt="Subject page: tasks"></div></div>
+    <div class="sol"><div class="txt"><span class="num">02</span><h3>A home screen with what matters</h3><span class="pill">Problem: a home screen with nothing on it</span><p>Recent grades, attendance events and what's coming up this week, the moment you open the app.</p></div>
+      <div class="screens"><img src="assets/sol-4.webp" alt="Home: recent grades"><img src="assets/sol-5.webp" alt="Home: recent events"><img src="assets/sol-6.webp" alt="Home: coming up"></div></div>
+    <div class="sol"><div class="txt"><span class="num">03</span><h3>Switch year or profile in one tap</h3><span class="pill">Problem: switching year or profile is a hassle</span><p>The year and account sit at the top of the screen. One tap opens a small window, with no logging out and back in.</p></div>
+      <div class="screens"><img src="assets/sol-7.webp" alt="Home screen with the name and year at the top"><img src="assets/sol-8.webp" alt="The account switcher"></div></div>
+    <div class="sol"><div class="txt"><span class="num">04</span><h3>Navigation you can see</h3><span class="pill">Problem: information buried in menus</span><p>A floating bar with the five main areas, and everything else gathered in a short "More" menu.</p></div>
+      <div class="screens"><img src="assets/sol-9.webp" alt="The More menu, open"><img src="assets/sol-10.webp" alt="The inbox"></div></div>
+    <div class="sol edge"><div class="txt"><span class="pill">Edge cases</span><h3>Even when there's nothing to show</h3><p>An empty screen looks like a bug. In these moments the app says what's going on, so there's no doubt.</p></div>
+      <div class="screens"><span class="swap sip"><img src="assets/edge-tasks-rest.webp" alt="No tasks due: the character relaxing in a deck chair"><img class="b" src="assets/edge-tasks-sip.webp" alt=""></span><span class="swap blink"><img src="assets/edge-noschool-closed.webp" alt="Day off: the character asleep in bed"><img class="b" src="assets/edge-noschool-open.webp" alt=""></span></div></div>
+  </div>
+</div></section>
+
+<!-- 10 CLOSING -->
+<section class="closing"><div class="wrap">
+  <div class="head"><span class="tag">10</span><h2>Miriam opens the app and knows where she stands.</h2><p class="lead">People open this app because they have to, and that's fine. The goal was to keep each visit short: see where you stand, understand it, and leave.</p></div>
+  <p class="sub">What I learned</p>
+  <div class="learn">
+    <div><span class="num">01</span><b>Ask before you design</b><p>I almost added a chatbot because it sounded innovative. Asking "Would you use this?" made it clear that Miriam doesn't want to ask. She wants to see.</p></div>
+    <div><span class="num">02</span><b>Small details change how it feels</b><p>A red date turned an ordinary task into something stressful. A small navy tag does the same job without the stress.</p></div>
+    <div><span class="num">03</span><b>A design system saves decisions</b><p>Once I had variables and components, every new screen came together faster and looked like part of the same app.</p></div>
+  </div>
+  <div class="next">
+    <div><h3>What's next</h3><p>Test the app with real students, and build a version for parents with several children in the system.</p><div class="ctas"><a class="cta" href="https://mashov-design-system.vercel.app/login" target="_blank" rel="noopener">View the app <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/DvoryCohen/mashov-design-system" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View the code on GitHub</a></div></div>
+    <img class="mascot-img" src="assets/mascot-hello.webp" alt="The cap character says hello">
+  </div>
+  <p class="thanks">Thanks for reading!</p>
+</div></section>
+
+</main>
 <main dir="rtl" lang="he">
 
 <!-- HERO -->
@@ -256,7 +471,7 @@ p{margin:0}
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="glow" aria-hidden="true"></div>
-    <div class="bar"><span>משוב · קייס סטאדי</span><span>2026</span></div>
+    <div class="bar"><span>משוב · קייס סטאדי</span><div class="lang" role="group" aria-label="שפה / Language"><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="he" lang="he">עברית</button></div></div>
     <div class="inner">
       <div class="intro">
         <span class="eyebrow">קייס סטאדי · UX/UI</span>
@@ -406,7 +621,7 @@ p{margin:0}
     </div>
     <div class="card">
       <h3>אייקונים</h3>
-      <div class="icons" id="icons"></div>
+      <div class="icons icons-fill"></div>
     </div>
     <div class="card logo-card">
       <div class="logo-show"><img src="assets/logo-icon.svg" alt="אייקון האפליקציה"><span class="word" dir="ltr">Mashov</span></div>
@@ -445,7 +660,7 @@ p{margin:0}
   </div>
   <div class="next">
     <div><h3>מה הלאה</h3><p>לבדוק את האפליקציה עם תלמידות ותלמידים אמיתיים, ולבנות גרסה להורים שיש להם כמה ילדים במערכת.</p><div class="ctas"><a class="cta" id="app" href="https://mashov-design-system.vercel.app/login" target="_blank" rel="noopener">לצפייה באפליקציה <span aria-hidden="true">←</span></a><a class="cta ghost" href="https://github.com/DvoryCohen/mashov-design-system" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>לצפייה בקוד ב-GitHub</a></div></div>
-    <img id="mascot" src="assets/mascot-hello.webp" alt="דמות הכובע אומרת שלום">
+    <img class="mascot-img" src="assets/mascot-hello.webp" alt="דמות הכובע אומרת שלום">
   </div>
   <p class="thanks">תודה שקראתם!</p>
 </div></section>
@@ -453,7 +668,7 @@ p{margin:0}
 </main>
 <script>
 // icons grid
-(function(){var g=document.getElementById('icons');for(var i=1;i<=30;i++){var s=document.createElement('span');var im=document.createElement('img');im.src='assets/icon-'+i+'.svg';im.alt='';s.appendChild(im);g.appendChild(s);}})();
+document.querySelectorAll('.icons-fill').forEach(function(g){for(var i=1;i<=30;i++){var s=document.createElement('span');var im=document.createElement('img');im.src='assets/icon-'+i+'.svg';im.alt='';s.appendChild(im);g.appendChild(s);}});
 // wireframe scroll indicator
 (function(){var sc=document.querySelector(".hscroll"),t=document.getElementById("thumb");if(!sc||!t)return;function u(){var m=sc.scrollWidth-sc.clientWidth;var p=m>0?Math.abs(sc.scrollLeft)/m:0;t.style.right=(p*(120-44))+"px";}sc.addEventListener("scroll",u,{passive:true});u();})();
 // wireframes: tap on touch
@@ -468,8 +683,16 @@ document.querySelectorAll('.stat').forEach(function(c){var v=parseFloat(c.datase
 document.querySelectorAll('.count').forEach(function(c){var v=+c.dataset.to;c._set=function(x){c.textContent=Math.round(x)};if(!reduce)c._set(0);c._go=function(){run(c,v,0,c._set)};});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._go();io.unobserve(e.target);}})},{threshold:.5});
 document.querySelectorAll('.stat,.count').forEach(function(el){io.observe(el)});
-var m=document.getElementById('mascot');if(m){var io2=new IntersectionObserver(function(es){es.forEach(function(e){m.classList.toggle('wave',e.isIntersecting)})},{threshold:.4});io2.observe(m);}
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('wave',e.isIntersecting)})},{threshold:.4});document.querySelectorAll('.mascot-img').forEach(function(m){io2.observe(m)});
 })();
+
+// language switch
+(function(){var T={en:'Mashov, reimagined · Case study',he:'משוב, מחדש · קייס סטאדי'};
+function set(l,save){var d=document.documentElement;d.setAttribute('data-lang',l);d.lang=l;document.title=T[l];
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+if(save){try{localStorage.setItem('cs-lang',l)}catch(e){}}}
+set(document.documentElement.getAttribute('data-lang')||'en',false);
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true);window.scrollTo(0,0)})});})();
 </script>
 
 </body></html>
