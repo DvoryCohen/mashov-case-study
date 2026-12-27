@@ -3,8 +3,10 @@
 @keyframes heroUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 .hero .bar,.hero .eyebrow,.hero h1 .a,.hero h1 .b,.hero .desc{animation:heroUp .7s cubic-bezier(.22,1,.36,1) both}
 .hero h1 .a,.hero h1 .b{display:inline-block}
-.hero .bar{animation-delay:.1s}.hero .eyebrow{animation-delay:.25s}.hero h1 .a{animation-delay:.35s}.hero h1 .b{animation-delay:.47s}.hero .desc{animation-delay:.6s}
-html.hero-wait .hero .visual img{opacity:0}
+.hero .bar{animation-delay:1.15s}.hero .eyebrow{animation-delay:1.25s}.hero h1 .a{animation-delay:1.35s}.hero h1 .b{animation-delay:1.47s}.hero .desc{animation-delay:1.6s}
+html.hero-wait .hero .visual img.fl{opacity:0}
+html.hero-wait::after{content:"";position:fixed;inset:0;background:var(--navy);z-index:9999}
+.hero-hole{position:absolute;z-index:9999;pointer-events:none;box-shadow:0 0 0 300vmax var(--navy)}
 @media (prefers-reduced-motion:reduce){.hero .bar,.hero .eyebrow,.hero h1 .a,.hero h1 .b,.hero .desc,.hero .visual img{animation:none!important}}
 </style></head><body>
 <script>
@@ -710,28 +712,36 @@ function heroIntro(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
   var l=H.getAttribute('data-lang'),v=document.querySelector('main[lang="'+l+'"] .hero .visual');
   if(!v||!v.animate){done();return}
-  var imgs=[].slice.call(v.querySelectorAll('img')),ph=v.querySelector('img:not(.fl)');
+  var imgs=[].slice.call(v.querySelectorAll('img')),ph=v.querySelector('img:not(.fl)'),cards=imgs.filter(function(i){return i!==ph});
   H.classList.add('hero-wait');
   var safety=setTimeout(done,3000);
   Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){
     clearTimeout(safety);
-    imgs.forEach(function(i){i.getAnimations().forEach(function(a){if(a.id==='intro')a.cancel()})});
-    var pr=ph.getBoundingClientRect(),cx=pr.left+pr.width/2,cy=pr.top+pr.height*.45;
-    ph.style.transformOrigin='50% 85%';
-    var a=ph.animate([
-      {opacity:0,transform:'perspective(1600px) translateY(80px) rotateX(62deg) rotateZ(-22deg) scale(.88)'},
-      {opacity:1,offset:.3},
-      {opacity:1,transform:'perspective(1600px) translateY(0) rotateX(0deg) rotateZ(0deg) scale(1)'}
-    ],{duration:1300,delay:150,easing:'cubic-bezier(.2,.75,.15,1)',fill:'backwards'});a.id='intro';
-    imgs.filter(function(i){return i!==ph}).forEach(function(c,k){
+    document.querySelectorAll('.hero-hole').forEach(function(e){e.remove()});
+    cards.forEach(function(i){i.getAnimations().forEach(function(a){if(a.id==='intro')a.cancel()})});
+    var pr=ph.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+    if(pr.bottom<0||pr.top>vh||!pr.width){done();return}
+    /* the screen inside the phone image, in % of .visual (phone: left 9.575%, width 61.509%, full height) */
+    var vr=v.getBoundingClientRect(),rad=pr.width*.085;
+    var hole=document.createElement('div');hole.className='hero-hole';v.appendChild(hole);
+    var hw=Math.min(28,vr.width*.05),hh=hw*2;
+    var from={left:(vw/2-hw/2-vr.left)+'px',top:(vh/2-hh/2-vr.top)+'px',width:hw+'px',height:hh+'px',borderRadius:hw*.3+'px'};
+    var to={left:'20.23%',top:'5.73%',width:'39.88%',height:'80.07%',borderRadius:rad+'px'};
+    done();
+    var g=hole.animate([from,from,to],{duration:1050,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'});
+    g.finished.then(function(){
+      var f=hole.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
+      f.finished.then(function(){hole.remove()});
+    });
+    var cx=pr.left+pr.width/2,cy=pr.top+pr.height*.45;
+    cards.forEach(function(c,k){
       var r=c.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
       var b=c.animate([
         {opacity:0,translate:dx+'px '+dy+'px',scale:.25},
         {opacity:1,offset:.35},
         {opacity:1,translate:'0px 0px',scale:1}
-      ],{duration:850,delay:1200+k*110,easing:'cubic-bezier(.34,1.45,.64,1)',fill:'backwards'});b.id='intro';
+      ],{duration:850,delay:1350+k*110,easing:'cubic-bezier(.34,1.45,.64,1)',fill:'backwards'});b.id='intro';
     });
-    done();
   });
 }
 heroIntro();
